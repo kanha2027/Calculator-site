@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सभी कैलकुलेटर - GST, EMI, SIP, FD, Percentage, Basic Calculator</title>
+<meta name="description" content="Free online calculators: GST calculator, EMI calculator, SIP calculator, FD calculator, percentage and basic calculator. Fast, simple and free.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#2563eb;color:#fff;text-align:center;padding:20px 10px}
+header h1{font-size:24px}
+header p{font-size:14px;opacity:.9;margin-top:4px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+nav button{border:none;background:#e2e8f0;padding:10px 16px;border-radius:20px;cursor:pointer;font-size:15px}
+nav button.active{background:#2563eb;color:#fff}
+.card{max-width:520px;margin:20px auto;background:#fff;padding:22px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h2{margin-bottom:14px;font-size:20px}
+label{display:block;margin:12px 0 4px;font-size:14px;color:#475569}
+input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+.btn{width:100%;margin-top:16px;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+.result{margin-top:16px;background:#eff6ff;padding:14px;border-radius:8px;line-height:1.8}
+.result b{color:#1d4ed8}
+.tool{display:none}
+.tool.show{display:block}
+.calc-display{width:100%;padding:14px;font-size:26px;text-align:right;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;background:#f8fafc}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.keys button{padding:16px;font-size:18px;border:none;border-radius:8px;background:#e2e8f0;cursor:pointer}
+.keys button.op{background:#bfdbfe}
+.keys button.eq{background:#2563eb;color:#fff}
+.keys button.clr{background:#fecaca}
+footer{text-align:center;padding:20px;font-size:13px;color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>सभी कैलकुलेटर एक जगह</h1>
+<p>GST, EMI, SIP, FD, Percentage और Basic Calculator, बिल्कुल फ्री</p>
+</header>
+
+<nav id="nav">
+<button class="active" data-t="gst">GST</button>
+<button data-t="emi">EMI</button>
+<button data-t="sip">SIP</button>
+<button data-t="fd">FD</button>
+<button data-t="pct">Percentage</button>
+<button data-t="basic">Basic</button>
+</nav>
+
+<!-- GST -->
+<div class="card tool show" id="gst">
+<h2>GST कैलकुलेटर</h2>
+<label>राशि (₹)</label>
+<input type="number" id="gstAmt" placeholder="1000">
+<label>GST दर (%)</label>
+<select id="gstRate">
+<option>5</option><option>12</option><option selected>18</option><option>28</option>
+</select>
+<label>प्रकार</label>
+<select id="gstType">
+<option value="add">GST जोड़ें (Exclusive)</option>
+<option value="rem">GST हटाएँ (Inclusive)</option>
+</select>
+<button class="btn" onclick="calcGST()">हिसाब लगाएँ</button>
+<div class="result" id="gstOut"></div>
+</div>
+
+<!-- EMI -->
+<div class="card tool" id="emi">
+<h2>EMI कैलकुलेटर</h2>
+<label>लोन राशि (₹)</label>
+<input type="number" id="emiP" placeholder="500000">
+<label>ब्याज दर (% सालाना)</label>
+<input type="number" id="emiR" placeholder="9" step="0.01">
+<label>अवधि (साल)</label>
+<input type="number" id="emiN" placeholder="5" step="0.5">
+<button class="btn" onclick="calcEMI()">हिसाब लगाएँ</button>
+<div class="result" id="emiOut"></div>
+</div>
+
+<!-- SIP -->
+<div class="card tool" id="sip">
+<h2>SIP कैलकुलेटर</h2>
+<label>मासिक निवेश (₹)</label>
+<input type="number" id="sipP" placeholder="5000">
+<label>अपेक्षित रिटर्न (% सालाना)</label>
+<input type="number" id="sipR" placeholder="12" step="0.1">
+<label>अवधि (साल)</label>
+<input type="number" id="sipN" placeholder="10">
+<button class="btn" onclick="calcSIP()">हिसाब लगाएँ</button>
+<div class="result" id="sipOut"></div>
+</div>
+
+<!-- FD -->
+<div class="card tool" id="fd">
+<h2>FD कैलकुलेटर</h2>
+<label>जमा राशि (₹)</label>
+<input type="number" id="fdP" placeholder="100000">
+<label>ब्याज दर (% सालाना)</label>
+<input type="number" id="fdR" placeholder="7" step="0.01">
+<label>अवधि (साल)</label>
+<input type="number" id="fdN" placeholder="3" step="0.5">
+<button class="btn" onclick="calcFD()">हिसाब लगाएँ</button>
+<div class="result" id="fdOut"></div>
+</div>
+
+<!-- Percentage -->
+<div class="card tool" id="pct">
+<h2>Percentage कैलकुलेटर</h2>
+<label>X का Y% कितना होगा?</label>
+<input type="number" id="pX" placeholder="X (जैसे 2000)">
+<input type="number" id="pY" placeholder="Y% (जैसे 15)" style="margin-top:8px">
+<button class="btn" onclick="calcPct()">हिसाब लगाएँ</button>
+<div class="result" id="pctOut"></div>
+</div>
+
+<!-- Basic -->
+<div class="card tool" id="basic">
+<h2>Basic कैलकुलेटर</h2>
+<input class="calc-display" id="disp" readonly value="0">
+<div class="keys">
+<button class="clr" onclick="clr()">C</button>
+<button class="op" onclick="back()">⌫</button>
+<button class="op" onclick="key('%')">%</button>
+<button class="op" onclick="key('/')">÷</button>
+<button onclick="key('7')">7</button><button onclick="key('8')">8</button><button onclick="key('9')">9</button>
+<button class="op" onclick="key('*')">×</button>
+<button onclick="key('4')">4</button><button onclick="key('5')">5</button><button onclick="key('6')">6</button>
+<button class="op" onclick="key('-')">−</button>
+<button onclick="key('1')">1</button><button onclick="key('2')">2</button><button onclick="key('3')">3</button>
+<button class="op" onclick="key('+')">+</button>
+<button onclick="key('0')">0</button><button onclick="key('.')">.</button>
+<button class="eq" onclick="equals()" style="grid-column:span 2">=</button>
+</div>
+</div>
+
+<footer>© 2027 सभी कैलकुलेटर. ये सिर्फ़ अनुमान के लिए हैं, असली रकम बैंक या सलाहकार से जाँचें।</footer>
+
+<script>
+const inr = n => '₹ ' + Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+
+// टैब बदलना
+document.querySelectorAll('#nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tool').forEach(x=>x.classList.remove('show'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.t).classList.add('show');
+  };
+});
+
+function calcGST(){
+  const a=+gstAmt.value, r=+gstRate.value;
+  if(!a){gstOut.innerHTML='राशि डालें';return}
+  let base,gst,total;
+  if(gstType.value==='add'){base=a;gst=a*r/100;total=a+gst}
+  else{total=a;base=a*100/(100+r);gst=total-base}
+  gstOut.innerHTML=`मूल राशि: <b>${inr(base)}</b><br>कुल GST: <b>${inr(gst)}</b><br>CGST (आधा): <b>${inr(gst/2)}</b><br>SGST (आधा): <b>${inr(gst/2)}</b><br>कुल राशि: <b>${inr(total)}</b>`;
+}
+
+function calcEMI(){
+  const P=+emiP.value, r=+emiR.value/12/100, n=+emiN.value*12;
+  if(!P||!n){emiOut.innerHTML='सारी जानकारी डालें';return}
+  const emi = r===0 ? P/n : P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total=emi*n;
+  emiOut.innerHTML=`मासिक EMI: <b>${inr(emi)}</b><br>कुल ब्याज: <b>${inr(total-P)}</b><br>कुल भुगतान: <b>${inr(total)}</b>`;
+}
+
+function calcSIP(){
+  const P=+sipP.value, i=+sipR.value/12/100, n=+sipN.value*12;
+  if(!P||!n){sipOut.innerHTML='सारी जानकारी डालें';return}
+  const fv = i===0 ? P*n : P*((Math.pow(1+i,n)-1)/i)*(1+i);
+  const inv=P*n;
+  sipOut.innerHTML=`कुल निवेश: <b>${inr(inv)}</b><br>अनुमानित लाभ: <b>${inr(fv-inv)}</b><br>कुल वैल्यू: <b>${inr(fv)}</b>`;
+}
+
+function calcFD(){
+  const P=+fdP.value, r=+fdR.value/100, t=+fdN.value;
+  if(!P||!t){fdOut.innerHTML='सारी जानकारी डालें';return}
+  const m=P*Math.pow(1+r/4,4*t);
+  fdOut.innerHTML=`मैच्योरिटी राशि: <b>${inr(m)}</b><br>कुल ब्याज: <b>${inr(m-P)}</b><br>(तिमाही चक्रवृद्धि के हिसाब से)`;
+}
+
+function calcPct(){
+  const x=+pX.value, y=+pY.value;
+  if(!x||!y){pctOut.innerHTML='दोनों संख्याएँ डालें';return}
+  const v=x*y/100;
+  pctOut.innerHTML=`${x} का ${y}% = <b>${v}</b><br>${x} + ${y}% = <b>${x+v}</b><br>${x} − ${y}% = <b>${x-v}</b>`;
+}
+
+// Basic कैलकुलेटर
+const disp=document.getElementById('disp');
+function key(k){disp.value = disp.value==='0' && k!=='.' ? k : disp.value+k}
+function clr(){disp.value='0'}
+function back(){disp.value = disp.value.length>1 ? disp.value.slice(0,-1) : '0'}
+function equals(){
+  try{
+    const e=disp.value.replace(/(\d+(\.\d+)?)%/g,'($1/100)');
+    if(!/^[0-9+\-*/().\s]+$/.test(e)) throw 0;
+    disp.value = String(Function('return '+e)());
+  }catch(x){disp.value='Error'}
+}
+</script>
+</body>
+</html>
